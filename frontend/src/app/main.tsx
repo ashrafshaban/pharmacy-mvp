@@ -6,7 +6,10 @@ import { App } from './App';
 async function enableMocking() {
   if (appConfig.isMock) {
     const { worker } = await import('@/mocks/browser');
-    return worker.start({ onUnhandledRequest: 'bypass' });
+    return worker.start({
+      onUnhandledRequest: 'bypass',
+      serviceWorker: { url: appConfig.mockServiceWorkerUrl },
+    });
   }
 }
 

@@ -5,6 +5,7 @@ import { MainLayout } from '@/layouts/MainLayout';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { LoadingSpinner } from '@/shared/components/LoadingSpinner';
 import { useAuth } from '@/features/auth/AuthContext';
+import { routerBasename } from '@/app/config';
 
 const DashboardPage = lazy(() => import('@/features/dashboard/DashboardPage').then((m) => ({ default: m.DashboardPage })));
 const MedicinesPage = lazy(() => import('@/features/medicines/MedicinesPage').then((m) => ({ default: m.MedicinesPage })));
@@ -23,7 +24,7 @@ function PublicRoute({ children }: { children: React.ReactNode }) {
 
 export function AppRoutes() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename}>
       <Suspense fallback={<LoadingSpinner />}>
         <Routes>
           <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
