@@ -1,0 +1,14 @@
+-- Pharmacy Management System Seed Data
+-- This file documents the seed structure. Actual seeding is performed programmatically
+-- by src/database/seed-data.ts on first database initialization.
+--
+-- Seed includes:
+--   - 2 users: admin/admin123 (Admin), pharmacist/pharma123 (Pharmacist)
+--   - 10 categories
+--   - 50 medicines (varied stock levels and expiry dates)
+--   - 20 customers
+--   - 100 sales transactions with sale items
+--   - Default settings (near_expiry_days = 90)
+--   - Inventory alerts (auto-generated after seed)
+--
+-- To reset and re-seed: delete database/pharmacy.db and restart the server.
